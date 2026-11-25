@@ -9,5 +9,4 @@ authors:
   - family-names: Akmal
     given-names: Ahmad Ishamul Ayady
 abstract: >-
-  Repository E03 of the computational metallurgy portfolio, covering
-  sprints W09–W13.
+  Open-data metallurgy case study: Core Fortran solver (1D/2D).

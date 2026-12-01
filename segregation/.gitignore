@@ -20,6 +20,7 @@ data/raw/*
 figures/*.png
 figures/*.svg
 docs/site/
+benchmarks/smoke/
 
 # Editors / OS
 .DS_Store

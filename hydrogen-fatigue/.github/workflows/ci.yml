@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  repo-checks:
-    name: Repository hygiene
+  verify:
+    name: Repo checks, tests and reproduction
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -17,6 +17,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
 
       - name: Check README sections and citation metadata
         run: |
@@ -48,12 +53,34 @@ jobs:
           print("README sections and CITATION.cff: OK")
           PY
 
-      - name: Python tests (when present)
-        shell: bash
+      - name: Run pytest
+        run: PYTHONPATH=src python -m pytest -q
+
+      - name: Reproduce results from clean checkout
         run: |
-          if find tests -name 'test_*.py' -type f 2>/dev/null | grep -q .; then
-            python -m pip install --quiet pytest
-            python -m pytest -q
-          else
-            echo "No Python tests in this repository yet."
-          fi
+          PYTHONPATH=src python -m h2icme.cli --out /tmp/h2icme-ci-results
+          PYTHONPATH=src python - <<'PY'
+          import json
+          import math
+          from pathlib import Path
+          from h2icme.pipeline import core_results
+
+          def close(actual, expected, path="root"):
+              if isinstance(actual, dict):
+                  assert set(actual) == set(expected), f"{path}: keys differ"
+                  for key in actual:
+                      close(actual[key], expected[key], f"{path}.{key}")
+              elif isinstance(actual, (list, tuple)):
+                  assert len(actual) == len(expected), f"{path}: length differs"
+                  for i, (a, e) in enumerate(zip(actual, expected)):
+                      close(a, e, f"{path}[{i}]")
+              elif isinstance(actual, float) or isinstance(expected, float):
+                  assert math.isclose(actual, expected, rel_tol=1e-9, abs_tol=1e-12), f"{path}: {actual} != {expected}"
+              else:
+                  assert actual == expected, f"{path}: {actual} != {expected}"
+
+          committed = json.loads(Path("results/results.json").read_text())
+          regenerated = json.loads(Path("/tmp/h2icme-ci-results/results.json").read_text())
+          close(core_results(committed), core_results(regenerated))
+          print("regenerated scientific results match committed results")
+          PY

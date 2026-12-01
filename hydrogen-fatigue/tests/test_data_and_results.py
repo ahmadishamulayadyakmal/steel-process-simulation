@@ -74,9 +74,29 @@ def test_life_band_is_labelled_as_rate_scaling_not_a_calibrated_interval():
     assert "rate-scaling band" in readme
 
 
+def _assert_nested_close(actual, expected, path="root"):
+    """Compare nested results with float tolerance, not exact text/repr equality."""
+    if isinstance(actual, dict):
+        assert isinstance(expected, dict), f"{path}: type mismatch"
+        assert set(actual) == set(expected), f"{path}: key mismatch"
+        for key in actual:
+            _assert_nested_close(actual[key], expected[key], f"{path}.{key}")
+    elif isinstance(actual, (list, tuple)):
+        assert isinstance(expected, (list, tuple)), f"{path}: type mismatch"
+        assert len(actual) == len(expected), f"{path}: length mismatch"
+        for i, (a, e) in enumerate(zip(actual, expected)):
+            _assert_nested_close(a, e, f"{path}[{i}]")
+    elif isinstance(actual, float) or isinstance(expected, float):
+        assert actual == pytest.approx(expected, rel=1e-9, abs=1e-12), f"{path}: {actual} != {expected}"
+    else:
+        assert actual == expected, f"{path}: {actual} != {expected}"
+
+
 def test_committed_results_are_reproducible_and_readme_is_synced(results):
     committed = json.loads((ROOT / "results/results.json").read_text(encoding="utf-8"))
-    assert core_results(committed) == core_results(results)
+    # Float last-bit differences are expected across BLAS/platform builds; compare
+    # numerically instead of requiring identical JSON reprs.
+    _assert_nested_close(core_results(committed), core_results(results))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     s = results["life_scenario"]
     assert f"{s['cycles_air_baseline']:,.0f}" in readme

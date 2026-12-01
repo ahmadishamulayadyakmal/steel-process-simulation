@@ -1,0 +1,118 @@
+{
+  "alloy": {
+    "C0_wtPct": 0.5,
+    "T_liquidus_K": 1771.0,
+    "T_m_K": 1811.0,
+    "T_solidus_K": 1575.7058823529412,
+    "freezing_range_K": 195.29411764705878,
+    "k_partition": 0.17,
+    "label": "synthetic Fe-C-like binary alloy (illustrative, not plant data)",
+    "m_L_K_per_wtPct": -80.0
+  },
+  "benchmark": {
+    "L_J_kg": 270000.0,
+    "Stefan_number": 0.2877777777777778,
+    "T_boundary_K": 1700.0,
+    "T_m_K": 1811.0,
+    "alpha_m2_s": 6.122448979591837e-06,
+    "analytical_front_m": 0.06221086107962748,
+    "courant": 0.25,
+    "cp_J_kgK": 700.0,
+    "domain_m": 0.5,
+    "k_W_mK": 30.0,
+    "lambda": 0.3628966896311603,
+    "mushy_width_K": 0.1,
+    "rho_kg_m3": 7000.0,
+    "t_end_s": 1200.0
+  },
+  "case_id": "C03",
+  "gci": {
+    "apparent_order": 1.5498766061942388,
+    "gci_fine_fraction": 7.806937478728358e-05,
+    "gci_fine_percent": 0.007806937478728358,
+    "richardson_value": 134131581.18182217
+  },
+  "headline": {
+    "energy_conservation_error": 1.5043013876040528e-13,
+    "finest_front_error_percent": 0.002764063691564703,
+    "freezing_range_K": 195.29411764705878,
+    "gci_fine_percent": 0.007806937478728358,
+    "mms_observed_order": 2.006731134505144
+  },
+  "mms": {
+    "grid_sizes": [
+      40,
+      80,
+      160
+    ],
+    "l2_errors": [
+      0.0036323832038029492,
+      0.0009024692151766965,
+      0.00022491536722167354
+    ],
+    "manufactured_solution": "u(x)=sin(pi*x/L), u''=-(pi/L)^2*u",
+    "observed_order": 2.006731134505144,
+    "observed_orders": [
+      2.008966784901312,
+      2.004495484108977
+    ]
+  },
+  "runs": [
+    {
+      "absolute_error_m": 0.00031292614487114095,
+      "conservation_error": 4.450385653462297e-16,
+      "conservation_residual_J_m2": 5.960464477539063e-08,
+      "dt_s": 4.081632653061225,
+      "dx_m": 0.01,
+      "enthalpy_loss_J_m2": 133931414.97528338,
+      "front_error_percent": 0.5030088628263925,
+      "front_m": 0.061897934934756337,
+      "heat_added_right_J_m2": -0.0004683192391708798,
+      "heat_removed_left_J_m2": 133931414.97481501,
+      "n_cells": 50,
+      "n_steps": 294
+    },
+    {
+      "absolute_error_m": 9.616978783988372e-05,
+      "conservation_error": 4.112665305989123e-15,
+      "conservation_residual_J_m2": -5.513429641723633e-07,
+      "dt_s": 1.0204081632653061,
+      "dx_m": 0.005,
+      "enthalpy_loss_J_m2": 134059769.7968421,
+      "front_error_percent": 0.15458681357390336,
+      "front_m": 0.062114691291787594,
+      "heat_added_right_J_m2": -0.00043849245323181836,
+      "heat_removed_left_J_m2": 134059769.79640415,
+      "n_cells": 100,
+      "n_steps": 1176
+    },
+    {
+      "absolute_error_m": 2.700347262539482e-05,
+      "conservation_error": 2.6889569791799855e-14,
+      "conservation_residual_J_m2": -3.606081008911133e-06,
+      "dt_s": 0.2551562832234744,
+      "dx_m": 0.0025,
+      "enthalpy_loss_J_m2": 134107054.77373362,
+      "front_error_percent": 0.0434063637068637,
+      "front_m": 0.06223786455225287,
+      "heat_added_right_J_m2": -0.000414330435153584,
+      "heat_removed_left_J_m2": 134107054.7733229,
+      "n_cells": 200,
+      "n_steps": 4703
+    },
+    {
+      "absolute_error_m": 1.71954782331174e-06,
+      "conservation_error": 1.5043013876040528e-13,
+      "conservation_residual_J_m2": -2.0176172256469727e-05,
+      "dt_s": 0.063799245042267,
+      "dx_m": 0.00125,
+      "enthalpy_loss_J_m2": 134123204.45041871,
+      "front_error_percent": 0.002764063691564703,
+      "front_m": 0.06221258062745079,
+      "heat_added_right_J_m2": -0.00038941951034441886,
+      "heat_removed_left_J_m2": 134123204.45004946,
+      "n_cells": 400,
+      "n_steps": 18809
+    }
+  ]
+}

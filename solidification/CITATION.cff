@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: Core Fortran solver (1D/2D)
+title: Verified 1D enthalpy solidification solver (C03)
 message: If you use this software, please cite it.
 type: software
 version: 0.1.0
@@ -9,4 +9,4 @@ authors:
   - family-names: Akmal
     given-names: Ahmad Ishamul Ayady
 abstract: >-
-  Open-data metallurgy case study: Core Fortran solver (1D/2D).
+  Open-data metallurgy case study: verified 1D fixed-grid enthalpy solidification solver with analytical Stefan, MMS and GCI verification.

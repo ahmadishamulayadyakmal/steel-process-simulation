@@ -1,10 +1,11 @@
 # Documentation index
 
-- `README.md` — case overview, data policy, method, results and limitations.
+- `README.md` — case overview, data policy, method, computed results and limitations.
+- `case.yml` — all solver/alloy inputs with explicit units (K, wt%, m, s, J/kg).
 - `CONTRIBUTING.md` — contribution flow and evidence standard.
-- `docs/model_card.md` — model card template for trained models.
-- `docs/vv_template.md` — verification and validation report template.
-- `.github/workflows/ci.yml` — automated checks.
+- `docs/results.md` — generated evidence: benchmark setup, grid study, Stefan comparison, energy audit, MMS order, GCI and alloy freezing range. Regenerate with `python scripts/run_case.py`.
+- `docs/model_card.md` — model card template.
+- `docs/vv_template.md` — verification and validation report template; the filled numbers are in `docs/results.md`.
+- `.github/workflows/ci.yml` — automated checks (pytest + case reproduction).
 
-Case-specific results and reproduction notes are in `README.md` and in
-`docs/results.md` or `docs/reproducibility_audit.md` where present.
+Code: `src/stefan.py` (analytical baseline), `src/alloy.py` (lever rule), `src/enthalpy.py` (1D solver), `src/verification.py` (metrics). Tests live in `tests/`.

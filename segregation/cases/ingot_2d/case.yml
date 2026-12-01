@@ -1,32 +1,50 @@
 # Case metadata. Field names follow the portfolio's case-file convention.
-# This case is a placeholder until the 2D solver is implemented.
+# This case implements a minimal 2D solute-transport surrogate, not a full
+# multiphase CFD / solidification model. See README.md and docs/results.md.
 case_id: ingot_2d
-status: placeholder
+status: implemented
 description: >-
-  Placeholder for the 2D macrosegregation case. Do not use for results.
+  Minimal 2D finite-volume solute transport with prescribed divergence-free
+  flow and a synthetic solute-rejection source (surrogate). Reference case
+  is a 0.01 m x 0.01 m liquid pool; no plant data are used.
 
 mesh:
-  type: structured
-  nx: null
-  ny: null
+  type: structured_cell_centred
+  nx: 64
+  ny: 64
+  dx_m: 0.00015625
+  dy_m: 0.00015625
 
 time:
-  dt: null
-  t_end: null
+  dt: 0.422018
+  t_end: 600.0
+  integrator: explicit_euler
+  advection: first_order_upwind
+  diffusion: central
 
 solver:
-  version: "0.1.0"
-  name: libthermo
+  version: "0.2.0"
+  name: src.solver (Python / NumPy)
   compiler: null
   flags: null
+  boundaries: no_flux
 
 properties:
   reference_paper: null
   units_system: SI
+  solute: carbon
+  initial_concentration_wt_pct: 0.60
+  liquid_diffusivity_m2_s: 5.0e-9
 
-initial_conditions: null
-boundary_conditions: null
+initial_conditions: uniform 0.60 wt% carbon
+boundary_conditions: zero-flux (no wall-normal flow, zero diffusive flux)
+source: >-
+  Synthetic Gaussian rejection, peak 2.0e-4 wt%/s, decay tau 300 s,
+  width sigma 0.002 m, centred in the domain.
+velocity: >-
+  Prescribed stream function psi = 3.2e-8 sin(pi x/Lx) sin(pi y/Ly) m^2/s;
+  peak speed about 1.0e-5 m/s; zero wall-normal flow.
 
-seed: null
+seed: not_used_deterministic
 reference_paper: null
 checksum_output: null

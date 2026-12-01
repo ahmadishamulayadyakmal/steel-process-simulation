@@ -1,12 +1,14 @@
 cff-version: 1.2.0
-title: 2D CFD & macrosegregation
+title: 2D solute transport and segregation verification case (C07)
 message: If you use this software, please cite it.
 type: software
-version: 0.1.0
-date-released: 2026-11-24
+version: 0.2.0
+date-released: 2026-12-01
 license: MIT
 authors:
   - family-names: Akmal
     given-names: Ahmad Ishamul Ayady
 abstract: >-
-  Open-data metallurgy case study: 2D CFD & macrosegregation.
+  Open-data metallurgy case study: minimal 2D finite-volume solute transport
+  with prescribed flow, analytical diffusion verification and mass-balance
+  checks. Not a multiphase CFD solver.

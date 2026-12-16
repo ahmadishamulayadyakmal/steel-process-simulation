@@ -18,7 +18,7 @@ Python 3.11+, NumPy, pytest. Cell-centred finite volume on a uniform grid: centr
 
 ## How to run
 
-From a clean checkout, repository root:
+From a clean checkout, inside this folder (`segregation/`):
 
 ```bash
 python -m venv .venv

@@ -70,7 +70,7 @@ Recovered growth exponent matches the analytical law within tolerance (1.995 vs 
 
 ## Reproduction
 
-From the repository root (no absolute personal paths):
+From this folder (`grain-growth/`; no absolute personal paths):
 
 ```bash
 python -m venv .venv

@@ -1,6 +1,6 @@
 {
   "case_id": "C03",
-  "title": "Shrinkage and hot tearing in a continuously cast strand",
+  "title": "1D enthalpy solidification of a cast strand (front position vs Stefan solution; no shrinkage or hot-tearing model)",
   "shared_parameters": "T_m_K and C0_wtPct are read from common/params.json (one source for all solvers)",
   "provenance": "Published physical constants and synthetic benchmark inputs only. No plant or proprietary data.",
   "stefan_benchmark": {

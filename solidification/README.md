@@ -1,8 +1,8 @@
-# Shrinkage and hot tearing in a continuously cast strand (C03)
+# 1D enthalpy solidification of a cast strand: front position checked against the Stefan solution (C03)
 
 ## Industrial problem
 
-As a steel strand solidifies the mushy zone resists feeding; shrinkage porosity and hot tearing appear near the shell. Operators need a fast, verified model of shell growth and front position.
+As a steel strand solidifies the mushy zone resists feeding; shrinkage porosity and hot tearing appear near the shell. Operators need a fast, verified model of shell growth and front position. This solver computes only the 1D front position and energy balance. It does **not** model shrinkage, porosity, feeding or hot tearing.
 
 **Why it happens.** Latent-heat release, Darcy drag in the mushy zone and convection interact; a fixed-grid method must handle a moving phase boundary without losing conservation.
 
@@ -64,7 +64,7 @@ Grid study (front error vs Stefan): 0.503 % (50 cells), 0.155 % (100), 0.043 % (
 
 ## How to run
 
-From the repository root (a repo-local `.venv` is the supported environment):
+From this folder (`solidification/`; a repo-local `.venv` is the supported environment):
 
 ```bash
 python -m venv .venv

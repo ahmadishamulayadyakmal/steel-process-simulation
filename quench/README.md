@@ -24,7 +24,7 @@ here.
 
 ## Quick start
 
-From the repository root, using a repo-local virtual environment:
+From this folder (`quench/`), using a repo-local virtual environment:
 
 ```bash
 python -m venv .venv

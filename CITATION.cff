@@ -1,12 +1,16 @@
 cff-version: 1.2.0
-title: Verified 1D enthalpy solidification solver (C03)
+title: steel-process-simulation
 message: If you use this software, please cite it.
 type: software
-version: 0.1.0
-date-released: 2026-11-24
+version: 0.2.0
+date-released: 2026-12-16
 license: MIT
+repository-code: https://github.com/ahmadishamulayadyakmal/steel-process-simulation
 authors:
   - family-names: Akmal
     given-names: Ahmad Ishamul Ayady
 abstract: >-
-  Open-data metallurgy case study: verified 1D fixed-grid enthalpy solidification solver with analytical Stefan, MMS and GCI verification.
+  Five small open Python solvers for steel-process physics (1D solidification,
+  2D solute segregation, phase-field grain growth, quench distortion study,
+  hydrogen-assisted fatigue) with code verification against analytical
+  solutions. Synthetic inputs only; no plant validation.

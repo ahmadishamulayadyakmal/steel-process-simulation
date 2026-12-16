@@ -1,9 +1,9 @@
 {
   "case_id": "C03",
-  "title": "Shrinkage and hot tearing in a continuously cast strand",
+  "title": "1D enthalpy solidification of a cast strand (front position vs Stefan solution; no shrinkage or hot-tearing model)",
+  "shared_parameters": "T_m_K and C0_wtPct are read from common/params.json (one source for all solvers)",
   "provenance": "Published physical constants and synthetic benchmark inputs only. No plant or proprietary data.",
   "stefan_benchmark": {
-    "T_m_K": 1811.0,
     "T_boundary_K": 1700.0,
     "rho_kg_m3": 7000.0,
     "cp_J_kgK": 700.0,
@@ -17,9 +17,7 @@
   },
   "alloy": {
     "label": "synthetic Fe-C-like binary alloy (illustrative, not plant data)",
-    "T_m_K": 1811.0,
     "m_L_K_per_wtPct": -80.0,
-    "k_partition": 0.17,
-    "C0_wtPct": 0.5
+    "k_partition": 0.17
   }
 }

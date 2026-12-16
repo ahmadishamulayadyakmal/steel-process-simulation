@@ -1,0 +1,2 @@
+# The CSV is checksummed byte-for-byte in data/MANIFEST.json.
+data/*.csv -text

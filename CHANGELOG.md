@@ -1,15 +1,13 @@
 # Changelog
 
-## [Unreleased]
+Per-solver changelogs are in each folder.
 
-### Added
-
-- 1D fixed-grid enthalpy solidification solver with cell-averaged front reconstruction and a domain energy audit (`src/enthalpy.py`).
-- Analytical one-phase Stefan solution and binary-alloy lever rule (`src/stefan.py`, `src/alloy.py`).
-- Front error, MMS order and GCI metrics (`src/verification.py`) plus a reproducible `scripts/run_case.py` that writes `docs/results.md` and `results.json`.
-- 26 pytest tests and a CI workflow that installs dependencies, runs pytest and reproduces the case.
-- `case.yml` with all inputs and explicit units (K, wt%, m, s, J/kg).
+## [0.2.0] - 2026-12-16
 
 ### Changed
 
-- README, CITATION.cff and docs index now describe the implemented Python verification slice rather than the unimplemented Fortran/fpm/HDF5 plan.
+- Repository renamed from `verified-cast-solidification` to `steel-process-simulation`.
+- Imported `casting-segregation-cfd` (`segregation/`), `phase-field-grain-growth` (`grain-growth/`), `quench-distortion-optimizer` (`quench/`) and `hydrogen-fatigue-icme` (`hydrogen-fatigue/`) with full history. The former base solver now lives in `solidification/`.
+- One root CI workflow with a matrix over the five folders replaces the per-folder workflows.
+- D7: carbon content (0.5 wt%) and melting temperature (1811 K) are read from `common/params.json` by `solidification/` and `segregation/`. `segregation/` previously used 0.60 wt%; its benchmark CSVs and README numbers were regenerated with 0.50 wt%.
+- D8: `solidification/` title and README state that shrinkage and hot tearing are not modelled.

@@ -33,7 +33,7 @@ On Linux/macOS use `.venv/bin/python` in place of `.venv/Scripts/python`, or act
 
 1. **Code verification.** Diffusion on a 1 m × 1 m square, `D = 1 m^2/s`, zero Dirichlet walls, initial field = sin(πx)sin(πy) + 0.5 sin(2πx)sin(πy), integrated to `t = 0.05 s`. Comparison is against the analytical eigenmode decay `exp(-Dπ²[(m/Lx)²+(n/Ly)²]t)`.
 2. **Mass conservation.** No-flux boundaries and a divergence-free prescribed velocity. Checked both without a source (total solute must not change) and with a time-decaying Gaussian source (mass increase must equal the integrated source).
-3. **Segregation surrogate.** 0.01 m × 0.01 m pool, initial carbon `C0 = 0.60 wt%`, liquid diffusivity `D = 5e-9 m²/s`, peak flow speed `1.0e-5 m/s`, time `600 s`, source peak `2e-4 wt%/s` decaying with `τ = 300 s`. Compared with a diffusion-only baseline under the same source.
+3. **Segregation surrogate.** 0.01 m × 0.01 m pool, initial carbon `C0 = 0.50 wt%` (shared with the solidification solver via `common/params.json`), liquid diffusivity `D = 5e-9 m²/s`, peak flow speed `1.0e-5 m/s`, time `600 s`, source peak `2e-4 wt%/s` decaying with `τ = 300 s`. Compared with a diffusion-only baseline under the same source.
 
 ## Results (computed locally; see `benchmarks/`)
 
@@ -43,11 +43,11 @@ On Linux/macOS use `.venv/bin/python` in place of `.venv/Scripts/python`, or act
 | Observed convergence order (32→64, 64→128) | 2.00, 2.00 | expected 2 (spatial+temporal both O(dx²)) | dimensionless |
 | Max cell divergence of prescribed flow | 1.1e-17 | 0 | 1/s |
 | Relative mass drift, no source, 64² grid | 0 (machine precision) | 0 | dimensionless |
-| Relative source-balance error | 1.4e-14 | 0 | dimensionless |
-| Mean carbon after 600 s (both cases) | 0.6127 | initial 0.60 | wt% |
-| Centre segregation index, diffusion-only baseline | +0.02194 | 0 = uniform | dimensionless |
-| Centre segregation index, with prescribed flow | +0.02128 | baseline +0.02194 | dimensionless |
-| Maximum carbon, with flow | 0.6272 | baseline 0.6276 | wt% |
+| Relative source-balance error | 2.0e-15 | 0 | dimensionless |
+| Mean carbon after 600 s (both cases) | 0.5127 | initial 0.50 | wt% |
+| Centre segregation index, diffusion-only baseline | +0.02622 | 0 = uniform | dimensionless |
+| Centre segregation index, with prescribed flow | +0.02543 | baseline +0.02622 | dimensionless |
+| Maximum carbon, with flow | 0.5272 | baseline 0.5276 | wt% |
 
 The prescribed circulation **reduces** the centre index by about 3% relative to the diffusion-only baseline because it spreads the centrally injected solute along streamlines. This is a transport effect in the surrogate, not a claim about a real caster.
 

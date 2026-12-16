@@ -15,7 +15,12 @@ import csv
 import math
 from pathlib import Path
 
+import sys
+
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repository root, for common/
+from common.params import load_shared_params  # noqa: E402
 
 from .analytical import relative_l2, two_mode_field
 from .grid import Grid, VelocityField, stable_dt
@@ -33,7 +38,7 @@ T_VERIFY = 0.05      # s
 # Physical surrogate case: small liquid pool, solute rejection + prescribed flow.
 L_PHYS = 0.01        # m
 D_PHYS = 5.0e-9      # m^2/s, solute diffusivity in liquid steel (order of magnitude)
-C0_PHYS = 0.60       # wt% carbon
+C0_PHYS = load_shared_params()["C0_wt_pct"]  # wt% carbon, shared via common/params.json
 U_AMP = 3.2e-8       # m^2/s stream-function amplitude -> peak speed ~1.0e-5 m/s
 T_PHYS = 600.0       # s
 S0 = 2.0e-4          # wt%/s, peak mushy-zone solute rejection rate
@@ -184,7 +189,7 @@ def main() -> None:
         ],
         output_dir=out_dir,
     )
-    print("\nSegregation surrogate: L=0.01 m, C0=0.60 wt%, t=600 s")
+    print(f"\nSegregation surrogate: L=0.01 m, C0={C0_PHYS:g} wt%, t=600 s")
     print(f"  centre index, diffusion baseline = {idx_base:+.4f}")
     print(f"  centre index, with flow          = {idx_flow:+.4f}")
     print(f"  max C with flow                  = {np.max(cflow):.4f} wt%")

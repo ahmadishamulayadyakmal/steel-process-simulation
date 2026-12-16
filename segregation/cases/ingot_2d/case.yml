@@ -33,10 +33,10 @@ properties:
   reference_paper: null
   units_system: SI
   solute: carbon
-  initial_concentration_wt_pct: 0.60
+  initial_concentration_wt_pct: 0.50  # shared value, common/params.json (C0_wt_pct)
   liquid_diffusivity_m2_s: 5.0e-9
 
-initial_conditions: uniform 0.60 wt% carbon
+initial_conditions: uniform 0.50 wt% carbon
 boundary_conditions: zero-flux (no wall-normal flow, zero diffusive flux)
 source: >-
   Synthetic Gaussian rejection, peak 2.0e-4 wt%/s, decay tau 300 s,

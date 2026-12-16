@@ -1,0 +1,5 @@
+{
+  "_comment": "Single source for parameters shared by more than one solver (register D7). Synthetic illustrative values, not plant data. Change a value here only.",
+  "T_m_K": 1811.0,
+  "C0_wt_pct": 0.5
+}

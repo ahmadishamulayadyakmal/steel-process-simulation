@@ -30,25 +30,25 @@ exp[-Dπ²((m/Lx)²+(n/Ly)²)t]`, summed over modes (1,1) and (2,1).
 | Maximum cell divergence | 1.1e-17 | 1/s |
 | Relative mass drift, no source | 0 (machine precision) | dimensionless |
 | Integrated source addition | 1.2727e-6 | wt%·m² |
-| Relative source-balance error | 1.4e-14 | dimensionless |
+| Relative source-balance error | 2.0e-15 | dimensionless |
 
 Mass is integrated over the 2D domain per unit depth with units wt%·m².
 
 ## 3. Segregation surrogate
 
-Initial carbon `C0 = 0.60 wt%`, domain 0.01 m × 0.01 m, `D = 5e-9 m²/s`,
+Initial carbon `C0 = 0.50 wt%` (shared value, `common/params.json`), domain 0.01 m × 0.01 m, `D = 5e-9 m²/s`,
 `T = 600 s`. Source peak `2e-4 wt%/s` with `τ = 300 s` and width
 `σ = 0.002 m`, centred in the domain.
 
 | Case | Mean C (wt%) | Max C (wt%) | Min C (wt%) | Centre index | Max/mean |
 |---|---|---|---|---|---|
-| Diffusion-only baseline | 0.612728 | 0.627605 | 0.604150 | +0.021939 | 1.02428 |
-| Source + prescribed flow | 0.612726 | 0.627196 | 0.605173 | +0.021277 | 1.02362 |
+| Diffusion-only baseline | 0.512728 | 0.527605 | 0.504150 | +0.026217 | 1.02901 |
+| Source + prescribed flow | 0.512726 | 0.527196 | 0.505173 | +0.025426 | 1.02822 |
 
 Centre index = mean C in central disc (radius 25% of domain) / mean C
 over domain − 1. Both values are positive: the centrally injected solute
 enriches the middle. The prescribed circulation reduces the centre index by
-0.00066 (about 3.0%) relative to the diffusion-only baseline by spreading
+0.00079 (about 3.0%) relative to the diffusion-only baseline by spreading
 solute along streamlines.
 
 ## Provenance

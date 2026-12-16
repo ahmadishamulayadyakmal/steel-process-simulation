@@ -16,7 +16,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT.parent))  # repository root, for common/
 
+from common.params import load_shared_params  # noqa: E402
 from src.alloy import BinaryAlloy  # noqa: E402
 from src.enthalpy import Material, simulate  # noqa: E402
 from src.stefan import (  # noqa: E402
@@ -33,9 +35,17 @@ from src.verification import (  # noqa: E402
 
 
 def load_config(path: Path | None = None) -> dict:
-    """Load case.yml (JSON-compatible YAML, parsed with the stdlib)."""
+    """Load case.yml (JSON-compatible YAML, parsed with the stdlib).
+
+    T_m and C0 are shared with other solvers and come from common/params.json.
+    """
     cfg_path = path or ROOT / "case.yml"
-    return json.loads(cfg_path.read_text(encoding="utf-8"))
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    shared = load_shared_params()
+    cfg["stefan_benchmark"]["T_m_K"] = shared["T_m_K"]
+    cfg["alloy"]["T_m_K"] = shared["T_m_K"]
+    cfg["alloy"]["C0_wtPct"] = shared["C0_wt_pct"]
+    return cfg
 
 
 def build_report(cfg: dict) -> dict:

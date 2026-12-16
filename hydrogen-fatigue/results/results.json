@@ -1,0 +1,89 @@
+{
+  "dK_range_MPa_sqrtm": [
+    10.0,
+    40.0
+  ],
+  "dataset": "data/synthetic_hafc.csv",
+  "dataset_sha256": "572739dddc871a9bef5c491578a50b436bc453f1b154d2268683619077dd22c4",
+  "evidence_level": "synthetic demonstration; code verification only, NOT experimental validation",
+  "life_scenario": {
+    "Y": 1.12,
+    "a0_m": 0.002,
+    "a0_mm": 2.0,
+    "a_end_mm": 10.1501876971872,
+    "cycles_air_baseline": 355545.76133296685,
+    "cycles_h2_conformal_high": 135997.5897963029,
+    "cycles_h2_conformal_low": 100835.80494710381,
+    "cycles_h2_surrogate": 117104.3399621732,
+    "dK_end_MPa_sqrtm": 40.0,
+    "dSigma_MPa": 200.0,
+    "grade": "X100",
+    "life_reduction_percent": 67.06349710846207,
+    "pressure_MPa": 7.0
+  },
+  "numpy_version": "2.5.5",
+  "per_grade": {
+    "X100": {
+      "air_paris_baseline_mae_log10_m_per_cycle": 0.5608870218155648,
+      "conformal_half_width_dex": 0.06495822109435068,
+      "conformal_interval_factor_on_dadN": 1.1613368884554796,
+      "held_out_pressure_coverage": 0.2833333333333333,
+      "holdout_pressure_MPa": 7.0,
+      "holdout_rows": 60,
+      "improvement_factor_vs_baseline": 6.630205278630198,
+      "nominal_coverage": 0.9,
+      "surrogate_mae_log10_m_per_cycle": 0.08459572490513359,
+      "surrogate_mae_multiplicative_on_dadN": 1.2150544068587792,
+      "train_pressures_MPa": [
+        0.0,
+        21.0
+      ]
+    },
+    "X52": {
+      "air_paris_baseline_mae_log10_m_per_cycle": 0.5053020406249963,
+      "conformal_half_width_dex": 0.07037532398882362,
+      "conformal_interval_factor_on_dadN": 1.1759133583987205,
+      "held_out_pressure_coverage": 0.25,
+      "holdout_pressure_MPa": 5.5,
+      "holdout_rows": 60,
+      "improvement_factor_vs_baseline": 5.256997662966798,
+      "nominal_coverage": 0.9,
+      "surrogate_mae_log10_m_per_cycle": 0.09611989067155643,
+      "surrogate_mae_multiplicative_on_dadN": 1.247727912566124,
+      "train_pressures_MPa": [
+        0.0,
+        20.68
+      ]
+    },
+    "X70": {
+      "air_paris_baseline_mae_log10_m_per_cycle": 0.4950783419420555,
+      "conformal_half_width_dex": 0.06570632499928575,
+      "conformal_interval_factor_on_dadN": 1.1633390998892268,
+      "held_out_pressure_coverage": 0.1,
+      "holdout_pressure_MPa": 5.5,
+      "holdout_rows": 60,
+      "improvement_factor_vs_baseline": 4.079739659459416,
+      "nominal_coverage": 0.9,
+      "surrogate_mae_log10_m_per_cycle": 0.12135047411521735,
+      "surrogate_mae_multiplicative_on_dadN": 1.3223623454616193,
+      "train_pressures_MPa": [
+        0.0,
+        34.0
+      ]
+    }
+  },
+  "pooled": {
+    "air_paris_baseline_mae_log10_m_per_cycle": 0.5204224681275389,
+    "improvement_factor_vs_baseline": 5.168628514293124,
+    "surrogate_mae_log10_m_per_cycle": 0.10068869656396913
+  },
+  "python": "3.13.14",
+  "random_seed": 20251201,
+  "rows_holdout": 180,
+  "rows_total": 540,
+  "rows_train": 360,
+  "scatter_sigma_log10_dex": 0.035,
+  "schema_version": 1,
+  "split": "group split by hydrogen pressure; intermediate pressure held out per grade",
+  "tool_version": "0.1.0"
+}

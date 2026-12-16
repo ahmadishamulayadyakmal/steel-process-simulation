@@ -1,0 +1,16 @@
+{
+  "dataset": "data/synthetic_hafc.csv",
+  "evidence_level": "synthetic demonstration; code verification only, NOT experimental validation",
+  "external_reference": {
+    "code_url": "https://github.com/tRosJan/machine-learning-hydrogen-assisted-fatigue",
+    "commit": "0b431cc6cd39c64a143c8e36604a5010e108f4e9",
+    "doi": "10.1016/j.commatsci.2025.114207",
+    "title": "Application of machine learning for predicting hydrogen-assisted fatigue crack growth",
+    "use": "problem framing and pressure file names only; no values imported"
+  },
+  "generator": "h2icme.data.generate_rows",
+  "regenerate_command": "PYTHONPATH=src python -m h2icme.data --out data",
+  "rows": 540,
+  "seed": 20251201,
+  "sha256": "572739dddc871a9bef5c491578a50b436bc453f1b154d2268683619077dd22c4"
+}

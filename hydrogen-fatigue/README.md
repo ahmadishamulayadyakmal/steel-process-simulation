@@ -135,7 +135,7 @@ hydrogen acceleration term in the surrogate.
 - `tests/` — physics, data-integrity and reproducibility tests.
 - `docs/model_card.md`, `docs/vv_report.md` — filled model card and V&V report.
 - `Makefile`, `requirements.txt`, `pyproject.toml` — clean-checkout entry points.
-- `.github/workflows/ci.yml` — installs dependencies and runs pytest plus the CLI.
+- the root `.github/workflows/ci.yml` (matrix job `hydrogen-fatigue`) — installs dependencies and runs pytest plus the CLI.
 
 Only open literature references and synthetic data are used. No plant or
 proprietary data are included. All artefacts are written in English.

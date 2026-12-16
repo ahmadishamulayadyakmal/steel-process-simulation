@@ -16,7 +16,7 @@ Open/journal benchmark only: the fixed-grid enthalpy formulation of Voller & Pra
 
 ## Tool chain
 
-Python 3.10+ with a **standard-library-only runtime** (`math`, `json`, `dataclasses`). `pytest` is the only development dependency, installed into a repo-local `.venv`. `scripts/run_case.py` reads `case.yml`, runs the solver on four grids and regenerates `docs/results.md` and `results.json`. CI (`.github/workflows/ci.yml`) installs `requirements.txt`, runs `pytest`, and reproduces the case.
+Python 3.10+ with a **standard-library-only runtime** (`math`, `json`, `dataclasses`). `pytest` is the only development dependency, installed into a repo-local `.venv`. `scripts/run_case.py` reads `case.yml`, runs the solver on four grids and regenerates `docs/results.md` and `results.json`. CI (the root `.github/workflows/ci.yml` (matrix job `solidification`)) installs `requirements.txt`, runs `pytest`, and reproduces the case.
 
 The original skeleton also listed a Fortran/`fpm`/`libthermo`/HDF5/FVM-SIMPLE implementation. That larger code is **not present here**; this repository is a minimal, genuinely runnable and verified Python slice, not a claim of that full implementation.
 
@@ -96,6 +96,6 @@ The run script regenerates `docs/results.md` and `results.json`. No absolute pat
 - `scripts/run_case.py` — reproducible entry point; writes `docs/results.md` and `results.json`.
 - `tests/` — 26 pytest cases covering physics, units, conservation and report integrity.
 - `docs/results.md` — generated evidence tables; `docs/index.md`, `docs/model_card.md`, `docs/vv_template.md` — documentation and reporting templates.
-- `.github/workflows/ci.yml` — hygiene check, pytest and case reproduction on push/PR.
+- the root `.github/workflows/ci.yml` (matrix job `solidification`) — hygiene check, pytest and case reproduction on push/PR.
 
 Only open data and published literature are used. No plant or proprietary data are included. All artefacts are written in English.

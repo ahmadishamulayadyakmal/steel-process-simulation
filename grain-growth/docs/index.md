@@ -9,7 +9,7 @@
 - `docs/vv_report.md` — verification and validation report for this case.
 - `docs/model_card.md`, `docs/vv_template.md` — reporting templates.
 - `results/grain_growth_results.json`, `results/figures/growth.svg` — generated evidence.
-- `.github/workflows/ci.yml` — automated checks.
+- the root `.github/workflows/ci.yml` (matrix job `grain-growth`) — automated checks.
 
 Case-specific results and reproduction notes are in `README.md`, `docs/results.md`
 and `docs/vv_report.md`.

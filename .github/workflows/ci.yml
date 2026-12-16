@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  solver:
+    name: ${{ matrix.folder }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - folder: solidification
+            test: python -m pytest -q
+            reproduce: python scripts/run_case.py
+          - folder: segregation
+            test: python -m pytest -q
+            reproduce: python -m src.run_case --smoke
+          - folder: grain-growth
+            test: python -m pytest -q
+            reproduce: ""
+          - folder: quench
+            test: python -m pytest -q
+            reproduce: ""
+          - folder: hydrogen-fatigue
+            test: PYTHONPATH=src python -m pytest -q
+            reproduce: >-
+              PYTHONPATH=src python -m h2icme.cli --out /tmp/h2icme-ci-results &&
+              PYTHONPATH=src python scripts/check_reproduction.py /tmp/h2icme-ci-results
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check README sections and citation metadata
+        run: python common/check_readme.py ${{ matrix.folder }}
+
+      - name: Install dependencies
+        working-directory: ${{ matrix.folder }}
+        run: python -m pip install -r requirements.txt
+
+      - name: Run pytest
+        working-directory: ${{ matrix.folder }}
+        run: ${{ matrix.test }}
+
+      - name: Reproduce committed results
+        if: ${{ matrix.reproduce != '' }}
+        working-directory: ${{ matrix.folder }}
+        run: ${{ matrix.reproduce }}
+
+  shared-params:
+    name: shared parameters (D7)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: python -m pip install pytest numpy
+
+      - name: One parameter source for all solvers
+        run: python -m pytest common -q

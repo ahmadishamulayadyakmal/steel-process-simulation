@@ -146,7 +146,7 @@ verification detail in `docs/results.md`.
 - `results/` — generated `pareto.csv` and `summary.json` (60 designs).
 - `docs/results.md` — computed verification and results detail.
 - `docs/model_card.md`, `docs/vv_template.md` — reporting templates.
-- `.github/workflows/ci.yml` — installs requirements and runs `pytest -q`.
+- the root `.github/workflows/ci.yml` (matrix job `quench`) — installs requirements and runs `pytest -q`.
 
 All artefacts are written in English. Only open literature and synthetic
 inputs are used; no plant or proprietary data are included.

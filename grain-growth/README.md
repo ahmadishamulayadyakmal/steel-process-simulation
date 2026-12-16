@@ -98,7 +98,7 @@ python -m venv .venv
 - `results/grain_growth_results.json`, `results/figures/growth.svg` — generated evidence.
 - `docs/results.md`, `docs/vv_report.md` — computed results and V&V note.
 - `docs/model_card.md`, `docs/vv_template.md` — reporting templates.
-- `.github/workflows/ci.yml` — automated checks.
+- the root `.github/workflows/ci.yml` (matrix job `grain-growth`) — automated checks.
 
 Only open data and published literature are used. No plant or proprietary data
 are included. All artefacts are written in English.

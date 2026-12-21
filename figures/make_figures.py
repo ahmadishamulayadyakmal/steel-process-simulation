@@ -278,6 +278,8 @@ def hydrogen():
     ax.set_ylabel("MAE of log$_{10}$(da/dN) (dex)")
     ax.set_ylim(0, 0.75)
     ax.legend(loc="upper left", ncol=1)
+    ax.text(0.99, 0.97, "SYNTHETIC data", transform=ax.transAxes, ha="right", va="top",
+            color="firebrick", fontweight="bold")
     style.save(fig, "h1_holdout_pressure_error", OUT)
 
     ls = R["life_scenario"]
@@ -293,6 +295,10 @@ def hydrogen():
     ax.set_xticks([0, 1], ["Air (Paris law)", "7 MPa H$_2$ (surrogate)"])
     ax.set_ylabel("Cycles to reach a = 10.15 mm (10$^3$)")
     ax.set_ylim(0, 420)
+    ax.text(0.99, 0.97, "SYNTHETIC data", transform=ax.transAxes, ha="right", va="top",
+            color="firebrick", fontweight="bold")
+    ax.text(0.99, 0.89, "Error bar: rate-scaling band,\nnot a calibrated interval",
+            transform=ax.transAxes, ha="right", va="top")
     style.save(fig, "h2_life_scenario", OUT)
 
 
